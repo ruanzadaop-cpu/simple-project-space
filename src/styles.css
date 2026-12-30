@@ -296,3 +296,34 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Three-step invitation, registration and access flow */
+.invite-emblem {
+  border: 1px solid oklch(0.82 0.13 88 / 25%);
+  background: radial-gradient(circle at 35% 25%, oklch(0.72 0.13 88 / 17%), oklch(0.19 0.04 145 / 65%));
+  box-shadow: 0 12px 38px oklch(0.72 0.13 88 / 10%), inset 0 1px 0 oklch(1 0 0 / 8%);
+  animation: emblem-float 4s ease-in-out infinite;
+}
+.commission-note {
+  border: 1px solid oklch(0.72 0.12 150 / 16%);
+  background: linear-gradient(135deg, oklch(0.26 0.045 155 / 48%), oklch(0.12 0.02 155 / 60%));
+}
+.commission-icon {
+  border: 1px solid oklch(0.72 0.12 150 / 22%);
+  background: oklch(0.45 0.1 150 / 16%);
+}
+.access-pointer { animation: pointer-glow 2.4s ease-in-out infinite; }
+.animate-point-down { animation: point-down 1.15s ease-in-out infinite; }
+@keyframes emblem-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes point-down {
+  0%, 100% { transform: translateY(0); opacity: .75; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+@keyframes pointer-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 oklch(0.8 0.14 88 / 0%)); }
+  50% { filter: drop-shadow(0 0 9px oklch(0.8 0.14 88 / 35%)); }
+}
