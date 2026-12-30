@@ -1,6 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AtSign, Check, Radio, UserRound } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  AtSign,
+  Check,
+  CheckCircle2,
+  ShieldCheck,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -18,103 +27,145 @@ function Index() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#090b10] px-5 py-12 text-white">
-      <div className="w-full max-w-md">
-        <header className="mb-9 text-center">
-          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-            <Radio className="h-5 w-5 text-fuchsia-400" />
+    <main className="welcome-shell relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-12 text-white">
+      <div className="welcome-glow welcome-glow-one" aria-hidden="true" />
+      <div className="welcome-glow welcome-glow-two" aria-hidden="true" />
+      <div className="welcome-grid" aria-hidden="true" />
+
+      <div className="relative z-10 w-full max-w-[480px]">
+        <header className="mb-8 text-center animate-rise">
+          <div className="brand-mark mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl">
+            <span className="brand-mark-inner">B</span>
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-400">
-            Cadastro
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-300/15 bg-emerald-300/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-200/80">
+            <span className="status-dot" />
+            Bcrypto Coin · Acesso oficial
+          </div>
+          <p className="mb-2 text-sm font-medium tracking-wide text-emerald-200">
+            {submitted ? "SEU ACESSO ESTÁ PRONTO" : "É UM PRAZER TER VOCÊ AQUI"}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-            Criar perfil
+          <h1 className="text-4xl font-semibold tracking-[-0.045em] sm:text-[46px]">
+            {submitted ? (
+              <>
+                Seja bem-vindo,
+                <span className="gold-text block">{fullName.trim().split(/\s+/)[0]}!</span>
+              </>
+            ) : (
+              <>
+                Seja <span className="gold-text">bem-vindo!</span>
+              </>
+            )}
           </h1>
-          <p className="mt-2 text-sm leading-6 text-white/50">
-            Informe seus dados para continuar.
+          <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-white/55">
+            {submitted
+              ? "Seu registro foi concluído. Agora você pode seguir para a plataforma."
+              : "Comece sua jornada com a gente. Preencha seus dados para liberar o próximo passo."}
           </p>
         </header>
 
-        <section className="rounded-2xl border border-white/10 bg-[#11141c] p-6 shadow-2xl shadow-black/20 sm:p-8">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label
-                htmlFor="full-name"
-                className="mb-2 block text-sm font-medium text-white/80"
-              >
-                Nome completo
-              </label>
-              <div className="relative">
-                <UserRound className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
-                <input
-                  id="full-name"
-                  name="fullName"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Digite seu nome completo"
-                  value={fullName}
-                  onChange={(event) => {
-                    setFullName(event.target.value);
-                    setSubmitted(false);
-                  }}
-                  required
-                  minLength={3}
-                  className="h-12 w-full rounded-lg border border-white/10 bg-[#0b0e14] pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-white/30 hover:border-white/20 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/15"
-                />
+        {!submitted ? (
+          <section className="welcome-panel animate-rise-delay rounded-[26px] p-6 sm:p-8">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-white">Criar cadastro</p>
+                <p className="mt-1 text-xs text-white/40">Leva menos de um minuto</p>
+              </div>
+              <div className="flex items-center gap-1.5 text-[11px] text-emerald-200/70">
+                <ShieldCheck className="h-4 w-4" />
+                Registro
               </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="tiktok-user"
-                className="mb-2 block text-sm font-medium text-white/80"
-              >
-                Usuário do TikTok
-              </label>
-              <div className="relative">
-                <AtSign className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
-                <input
-                  id="tiktok-user"
-                  name="tiktokUser"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="seuusuario"
-                  value={tiktokUser}
-                  onChange={(event) => {
-                    setTiktokUser(event.target.value.replace(/^@+/, "").replace(/\s/g, ""));
-                    setSubmitted(false);
-                  }}
-                  required
-                  className="h-12 w-full rounded-lg border border-white/10 bg-[#0b0e14] pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-white/30 hover:border-white/20 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/15"
-                />
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label htmlFor="full-name" className="mb-2 block text-xs font-semibold tracking-wide text-white/75">
+                  NOME COMPLETO
+                </label>
+                <div className="welcome-input-wrap">
+                  <UserRound className="welcome-input-icon" aria-hidden="true" />
+                  <input
+                    id="full-name"
+                    name="fullName"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Digite seu nome completo"
+                    value={fullName}
+                    onChange={(event) => setFullName(event.target.value)}
+                    required
+                    minLength={3}
+                    className="welcome-input"
+                  />
+                </div>
               </div>
-              <p className="mt-2 text-xs text-white/35">
-                Digite apenas o nome de usuário, sem espaços.
-              </p>
-            </div>
 
-            <button
-              type="submit"
-              className="flex h-12 w-full items-center justify-center rounded-lg bg-fuchsia-600 px-4 text-sm font-semibold text-white transition hover:bg-fuchsia-500 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 focus:ring-offset-[#11141c] active:bg-fuchsia-700"
+              <div>
+                <label htmlFor="tiktok-user" className="mb-2 block text-xs font-semibold tracking-wide text-white/75">
+                  USUÁRIO DO TIKTOK
+                </label>
+                <div className="welcome-input-wrap">
+                  <AtSign className="welcome-input-icon" aria-hidden="true" />
+                  <input
+                    id="tiktok-user"
+                    name="tiktokUser"
+                    type="text"
+                    autoComplete="username"
+                    placeholder="seuusuario"
+                    value={tiktokUser}
+                    onChange={(event) =>
+                      setTiktokUser(event.target.value.replace(/^@+/, "").replace(/\s/g, ""))
+                    }
+                    required
+                    className="welcome-input"
+                  />
+                </div>
+                <p className="mt-2 text-[11px] text-white/35">
+                  Informe seu usuário sem espaços e sem o símbolo @.
+                </p>
+              </div>
+
+              <button type="submit" className="welcome-primary-button group mt-2 flex h-[54px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold">
+                Concluir cadastro
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+            </form>
+
+            <div className="mt-6 flex items-center justify-center gap-2 border-t border-white/[0.07] pt-5 text-[11px] text-white/35">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300/60" />
+              Seus dados são utilizados para identificar seu cadastro.
+            </div>
+          </section>
+        ) : (
+          <section className="welcome-panel success-panel animate-success rounded-[26px] p-7 text-center sm:p-9">
+            <div className="success-icon mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full">
+              <CheckCircle2 className="h-8 w-8 text-emerald-200" strokeWidth={1.6} />
+            </div>
+            <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
+              <Check className="h-3.5 w-3.5" />
+              Cadastro concluído
+            </div>
+            <h2 className="text-2xl font-semibold tracking-tight text-white">
+              Tudo certo por aqui.
+            </h2>
+            <p className="mx-auto mt-3 max-w-xs text-sm leading-6 text-white/50">
+              Olá, {fullName.trim().split(/\s+/)[0]}. Seu próximo passo é acessar a plataforma Bcrypto Coin.
+            </p>
+            <a
+              href="https://bcryptocoin.com"
+              className="welcome-primary-button group mt-8 flex h-[56px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold"
             >
-              Continuar
-            </button>
+              Acessar plataforma
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <p className="mt-4 text-[11px] text-white/30">
+              Você será direcionado para bcryptocoin.com
+            </p>
+          </section>
+        )}
 
-            {submitted && (
-              <p
-                role="status"
-                className="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2.5 text-sm text-emerald-300"
-              >
-                <Check className="h-4 w-4 shrink-0" />
-                Dados preenchidos. Cadastro pronto para a próxima etapa.
-              </p>
-            )}
-          </form>
-        </section>
-
-        <p className="mt-5 text-center text-xs text-white/30">
-          Preencha os dois campos para prosseguir.
-        </p>
+        <footer className="mt-7 flex items-center justify-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-white/25">
+          <Sparkles className="h-3 w-3" />
+          Bcrypto Coin · Experiência oficial
+        </footer>
       </div>
     </main>
   );
