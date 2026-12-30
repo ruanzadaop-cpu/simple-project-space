@@ -156,7 +156,7 @@
 }
 
 
-/* Bcrypto registration experience */
+/* Bcrypto Coin single-page access experience */
 .welcome-shell {
   isolation: isolate;
   background:
@@ -165,25 +165,13 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .welcome-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .16;
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .16;
   background-image: linear-gradient(oklch(0.8 0.04 150 / 8%) 1px, transparent 1px), linear-gradient(90deg, oklch(0.8 0.04 150 / 8%) 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  background-size: 58px 58px; mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 .welcome-glow {
-  position: absolute;
-  z-index: -1;
-  width: 360px;
-  height: 360px;
-  border-radius: 999px;
-  filter: blur(90px);
-  pointer-events: none;
-  opacity: .2;
-  animation: glow-drift 12s ease-in-out infinite alternate;
+  position: absolute; z-index: -1; width: 360px; height: 360px; border-radius: 999px;
+  filter: blur(90px); pointer-events: none; opacity: .2; animation: glow-drift 12s ease-in-out infinite alternate;
 }
 .welcome-glow-one { top: 8%; left: -220px; background: oklch(0.58 0.14 155); }
 .welcome-glow-two { right: -230px; bottom: 4%; background: oklch(0.72 0.13 88); animation-delay: -5s; }
@@ -193,137 +181,64 @@
   box-shadow: 0 0 35px oklch(0.7 0.12 90 / 12%), inset 0 1px 0 oklch(1 0 0 / 12%);
 }
 .brand-mark-inner {
-  color: oklch(0.83 0.14 88);
-  font-family: Georgia, serif;
-  font-size: 31px;
-  font-weight: 700;
-  line-height: 1;
+  color: oklch(0.83 0.14 88); font-family: Georgia, serif; font-size: 38px; font-weight: 700; line-height: 1;
   text-shadow: 0 0 22px oklch(0.8 0.14 88 / 35%);
 }
-.gold-text {
-  color: oklch(0.84 0.14 88);
-  text-shadow: 0 0 28px oklch(0.78 0.12 88 / 16%);
-}
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: oklch(0.78 0.17 150);
-  box-shadow: 0 0 10px oklch(0.78 0.17 150 / 70%);
-}
-.welcome-panel {
-  border: 1px solid oklch(0.82 0.06 145 / 13%);
-  background: linear-gradient(145deg, oklch(0.19 0.025 160 / 92%), oklch(0.135 0.018 160 / 96%));
-  box-shadow: 0 28px 90px oklch(0 0 0 / 34%), inset 0 1px 0 oklch(1 0 0 / 5%);
+.gold-text { color: oklch(0.84 0.14 88); text-shadow: 0 0 28px oklch(0.78 0.12 88 / 16%); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.78 0.17 150); box-shadow: 0 0 10px oklch(0.78 0.17 150 / 70%); }
+.landing-shell { min-height: 100svh; }
+.landing-card {
+  position: relative; border: 1px solid oklch(0.82 0.08 145 / 18%);
+  background: linear-gradient(145deg, oklch(0.19 0.025 160 / 94%), oklch(0.12 0.018 160 / 97%));
+  box-shadow: 0 30px 100px oklch(0 0 0 / 38%), 0 0 70px oklch(0.68 0.12 145 / 5%), inset 0 1px 0 oklch(1 0 0 / 7%);
   backdrop-filter: blur(18px);
 }
-.welcome-input-wrap { position: relative; }
-.welcome-input-icon {
-  position: absolute;
-  top: 50%;
-  left: 15px;
-  width: 17px;
-  height: 17px;
-  color: oklch(0.72 0.07 145 / 65%);
-  transform: translateY(-50%);
-  pointer-events: none;
+.landing-orbit { position: absolute; z-index: -1; width: 280px; height: 280px; border: 1px solid oklch(0.78 0.12 88 / 7%); border-radius: 50%; pointer-events: none; animation: orbit-turn 35s linear infinite; }
+.landing-orbit-one { top: 8%; right: -190px; }
+.landing-orbit-two { bottom: 7%; left: -205px; width: 330px; height: 330px; animation-direction: reverse; }
+.landing-coin-scene { isolation: isolate; }
+.landing-coin-halo { position: absolute; inset: 8px; border-radius: 50%; background: oklch(0.72 0.13 88 / 10%); filter: blur(20px); animation: coin-pulse 3s ease-in-out infinite; }
+.landing-coin-ring { position: absolute; inset: 0; border: 1px solid oklch(0.78 0.13 88 / 22%); border-radius: 50%; }
+.landing-coin-ring-one { animation: ring-breathe 3.5s ease-in-out infinite; }
+.landing-coin-ring-two { inset: 12px; border-color: oklch(0.72 0.12 150 / 18%); animation: ring-breathe 3.5s 1.2s ease-in-out infinite; }
+.landing-coin {
+  border: 1px solid oklch(0.9 0.14 88 / 70%);
+  background: radial-gradient(circle at 32% 22%, oklch(0.91 0.13 92), oklch(0.73 0.14 86) 52%, oklch(0.48 0.1 78));
+  box-shadow: 0 12px 40px oklch(0.72 0.13 88 / 22%), inset 0 2px 3px oklch(1 0 0 / 55%), inset 0 -5px 12px oklch(0.35 0.08 80 / 35%);
+  animation: coin-hover 4s ease-in-out infinite;
 }
-.welcome-input {
-  width: 100%;
-  height: 53px;
-  border: 1px solid oklch(0.8 0.04 150 / 13%);
-  border-radius: 12px;
-  outline: none;
-  background: oklch(0.09 0.012 160 / 78%);
-  padding: 0 15px 0 45px;
-  color: oklch(0.97 0.01 145);
-  font-size: 13px;
-  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
-}
-.welcome-input::placeholder { color: oklch(0.72 0.02 150 / 35%); }
-.welcome-input:hover { border-color: oklch(0.78 0.08 145 / 28%); }
-.welcome-input:focus {
-  border-color: oklch(0.76 0.13 145 / 70%);
-  background: oklch(0.105 0.016 155);
-  box-shadow: 0 0 0 3px oklch(0.72 0.13 145 / 12%), 0 0 24px oklch(0.72 0.13 145 / 7%);
-}
-.welcome-primary-button {
-  border: 1px solid oklch(0.86 0.14 88 / 65%);
-  background: linear-gradient(105deg, oklch(0.78 0.14 88), oklch(0.84 0.13 94) 52%, oklch(0.75 0.14 82));
+.landing-coin-letter { color: oklch(0.22 0.045 82); font-family: Georgia, serif; font-size: 58px; font-weight: 800; line-height: 1; text-shadow: 0 2px 0 oklch(1 0 0 / 25%); }
+.landing-coin-spark { position: absolute; top: 9px; right: 12px; color: oklch(0.98 0.08 90); font-size: 13px; }
+.landing-pointer { animation: pointer-glow 2.4s ease-in-out infinite; }
+.landing-hands { font-size: 24px; letter-spacing: 5px; animation: hands-point 1.15s ease-in-out infinite; }
+.animate-point-down { animation: point-down 1.15s ease-in-out infinite; }
+.landing-cta {
+  border: 1px solid oklch(0.9 0.14 88 / 80%);
+  background: linear-gradient(105deg, oklch(0.78 0.14 88), oklch(0.86 0.13 94) 52%, oklch(0.75 0.14 82));
   color: oklch(0.17 0.035 85);
-  box-shadow: 0 8px 26px oklch(0.75 0.13 88 / 16%), inset 0 1px 0 oklch(1 0 0 / 38%);
+  box-shadow: 0 10px 34px oklch(0.75 0.13 88 / 22%), 0 0 0 5px oklch(0.78 0.13 88 / 5%), inset 0 1px 0 oklch(1 0 0 / 45%);
   transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
 }
-.welcome-primary-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 12px 34px oklch(0.75 0.13 88 / 25%), inset 0 1px 0 oklch(1 0 0 / 38%);
-}
-.welcome-primary-button:active { transform: translateY(0); }
-.welcome-primary-button:focus-visible {
-  outline: 2px solid oklch(0.88 0.12 145);
-  outline-offset: 4px;
-}
-.success-icon {
-  border: 1px solid oklch(0.78 0.14 150 / 30%);
-  background: radial-gradient(circle, oklch(0.42 0.11 150 / 35%), oklch(0.2 0.045 155 / 45%));
-  box-shadow: 0 0 36px oklch(0.7 0.14 150 / 12%);
-}
+.landing-cta:hover { transform: translateY(-3px); filter: brightness(1.07); box-shadow: 0 16px 42px oklch(0.75 0.13 88 / 32%), 0 0 0 7px oklch(0.78 0.13 88 / 7%), inset 0 1px 0 oklch(1 0 0 / 45%); }
+.landing-cta:active { transform: translateY(0) scale(.99); }
+.landing-cta:focus-visible { outline: 2px solid oklch(0.88 0.12 145); outline-offset: 5px; }
+.landing-cta-shine { position: absolute; top: -50%; bottom: -50%; left: -35%; width: 22%; transform: rotate(20deg); background: linear-gradient(90deg, transparent, oklch(1 0 0 / 38%), transparent); animation: cta-shine 4s ease-in-out infinite; }
 .animate-rise { animation: welcome-rise .7s cubic-bezier(.2,.75,.25,1) both; }
-.animate-rise-delay { animation: welcome-rise .8s .1s cubic-bezier(.2,.75,.25,1) both; }
-.animate-success { animation: welcome-success .55s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes welcome-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes welcome-success {
-  from { opacity: 0; transform: translateY(14px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes glow-drift {
-  from { transform: translate3d(0, -12px, 0) scale(.95); }
-  to { transform: translate3d(30px, 22px, 0) scale(1.08); }
-}
+.animate-rise-delay { animation: welcome-rise .85s .12s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes welcome-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes glow-drift { from { transform: translate3d(0, -12px, 0) scale(.95); } to { transform: translate3d(30px, 22px, 0) scale(1.08); } }
+@keyframes point-down { 0%, 100% { transform: translateY(0); opacity: .72; } 50% { transform: translateY(7px); opacity: 1; } }
+@keyframes hands-point { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@keyframes pointer-glow { 0%, 100% { filter: drop-shadow(0 0 0 oklch(0.8 0.14 88 / 0%)); } 50% { filter: drop-shadow(0 0 10px oklch(0.8 0.14 88 / 38%)); } }
+@keyframes coin-hover { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+@keyframes coin-pulse { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes ring-breathe { 0%, 100% { transform: scale(.92); opacity: .45; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+@keyframes cta-shine { 0%, 58% { left: -35%; } 78%, 100% { left: 125%; } }
 @media (max-width: 480px) {
-  .welcome-shell { padding-top: 38px; padding-bottom: 32px; }
-  .welcome-panel { border-radius: 22px; }
+  .welcome-shell { padding-top: 34px; padding-bottom: 28px; }
+  .landing-card { border-radius: 25px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .welcome-shell *, .welcome-shell *::before, .welcome-shell *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-
-/* Three-step invitation, registration and access flow */
-.invite-emblem {
-  border: 1px solid oklch(0.82 0.13 88 / 25%);
-  background: radial-gradient(circle at 35% 25%, oklch(0.72 0.13 88 / 17%), oklch(0.19 0.04 145 / 65%));
-  box-shadow: 0 12px 38px oklch(0.72 0.13 88 / 10%), inset 0 1px 0 oklch(1 0 0 / 8%);
-  animation: emblem-float 4s ease-in-out infinite;
-}
-.commission-note {
-  border: 1px solid oklch(0.72 0.12 150 / 16%);
-  background: linear-gradient(135deg, oklch(0.26 0.045 155 / 48%), oklch(0.12 0.02 155 / 60%));
-}
-.commission-icon {
-  border: 1px solid oklch(0.72 0.12 150 / 22%);
-  background: oklch(0.45 0.1 150 / 16%);
-}
-.access-pointer { animation: pointer-glow 2.4s ease-in-out infinite; }
-.animate-point-down { animation: point-down 1.15s ease-in-out infinite; }
-@keyframes emblem-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-5px) rotate(2deg); }
-}
-@keyframes point-down {
-  0%, 100% { transform: translateY(0); opacity: .75; }
-  50% { transform: translateY(6px); opacity: 1; }
-}
-@keyframes pointer-glow {
-  0%, 100% { filter: drop-shadow(0 0 0 oklch(0.8 0.14 88 / 0%)); }
-  50% { filter: drop-shadow(0 0 9px oklch(0.8 0.14 88 / 35%)); }
+  .welcome-shell *, .welcome-shell *::before, .welcome-shell *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
